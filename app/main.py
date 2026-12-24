@@ -2,8 +2,10 @@ import psycopg
 from fastapi import FastAPI, HTTPException
 
 from app.config import settings
+from app.tickets import router as tickets_router
 
 app = FastAPI(title="Enterprise Agentic AI Automation Platform")
+app.include_router(tickets_router)
 
 
 @app.get("/health")
